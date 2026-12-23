@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Arthur Porcher, desenvolvedor full stack</title>
+<meta name="description" content="Projetos de Arthur Porcher: aplicativos web e conceitos de site para negócios locais.">
+<meta property="og:title" content="Arthur Porcher, desenvolvedor full stack">
+<meta property="og:description" content="Aplicativos web e conceitos de site, com telas e links para abrir cada projeto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://porcherm.github.io/portfolio/">
+<meta property="og:image" content="https://porcherm.github.io/portfolio/img/og.jpg">
+<meta name="claude:search" content="Portfólio pessoal de um desenvolvedor full stack, em uma única página. Mostra quatro aplicativos web e uma galeria de dezoito conceitos de site que pode ser filtrada por ramo, com telas reais, dois vídeos curtos e links. Abertura escura com o modelo 3D de uma casa e linhas de cota como assinatura visual. Também: site pessoal, landing page, vitrine de projetos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url(familjen.woff2) format("woff2");font-weight:400 700}
+:root{color-scheme:light;--tinta:#0e0f11;--papel:#fff;--cinza:#eeeeec;--texto2:#55585e;--linha:#d3d4d3;--piso:#a9c2ff;--claro2:#b9bcc4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:18px/28px "Familjen Grotesk",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+h1{font-size:76px;line-height:76px;letter-spacing:-1.5px}
+h2{font-size:48px;line-height:54px;letter-spacing:-.8px}
+h3{font-size:32px;line-height:38px;letter-spacing:-.3px}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #4a78e8;outline-offset:3px}
+img{display:block;width:100%;object-fit:cover}
+.faixa{padding:120px max(24px,calc((100% - 1280px)/2))}
+.abertura{position:relative;height:820px;background:var(--tinta);color:#fff;overflow:hidden}
+.abertura>img{position:absolute;inset:0;height:100%;object-position:right center}
+.abertura .celular{display:none}
+nav{position:relative;display:flex;justify-content:space-between;align-items:center;padding:20px max(24px,calc((100% - 1280px)/2));font-weight:500;font-size:17px;line-height:24px}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+nav div{display:flex;gap:36px}
+.fala{position:relative;padding:104px max(24px,calc((100% - 1280px)/2)) 0}
+.fala p{font-size:22px;line-height:32px;max-width:500px;margin:28px 0 36px}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.botao{display:inline-block;padding:14px 24px;border-radius:6px;background:var(--piso);color:var(--tinta);font-weight:500;font-size:17px;line-height:24px;text-decoration:none;transition:background-color .15s}
+.botao:hover{background:#c6d7ff}
+.vazado{background:var(--tinta);color:#fff;border:1px solid var(--claro2);padding:13px 23px}.vazado:hover{background:#2a2c31}
+.cota{display:flex;align-items:center;gap:12px;font-weight:500;font-size:14px;line-height:20px;margin-bottom:16px}
+.cota i{flex:1;height:12px;position:relative;min-width:12px}
+.cota i::before{content:"";position:absolute;left:0;right:0;top:5px;height:1.5px;background:currentColor}
+.cota i::after{content:"";position:absolute;top:0;width:1.5px;height:12px;background:currentColor;left:0}
+.cota i:last-child::after{left:auto;right:0}
+.casa{position:absolute;left:calc(50% - 2px);top:528px;width:484px;transform-origin:0 0;transform:rotate(26.9deg);color:var(--piso);margin:0}
+#projetos h2{margin-bottom:56px}
+.texto h3{margin-bottom:12px}.texto p+p,.menor{font-size:16px;line-height:24px;color:var(--texto2);margin-top:12px}
+.texto>a{display:inline-block;margin:16px 24px 0 0;font-weight:500;font-size:17px}
+.texto .tecnico{font-size:16px;line-height:24px;color:var(--tinta);margin-top:12px}
+.largo{display:grid;grid-template-columns:760px minmax(0,1fr);gap:80px;align-items:center;margin-bottom:88px}
+.largo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:var(--cinza)}
+.largo video:focus-visible{outline:3px solid #4a78e8;outline-offset:3px}
+.inverso{grid-template-columns:minmax(0,1fr) 760px}.inverso>video{order:1;border:1px solid var(--linha)}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:56px 32px}
+.painel{height:560px;border-radius:8px;overflow:hidden;padding-top:56px;margin-bottom:28px;background:#d3e3c5}
+.mar{background:#bfe0e6}
+.painel img{width:314px;height:629px;margin:auto;border:7px solid var(--tinta);border-radius:34px}
+.cinza{background:var(--cinza)}
+.cinza h2+p{max-width:640px;margin:16px 0 32px;color:var(--texto2)}
+.filtro{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.filtro button{font:500 16px/24px inherit;font-family:inherit;padding:10px 18px;border:1px solid #a9abad;border-radius:6px;background:none;color:inherit;cursor:pointer}
+.filtro button:hover{background:#e0e0de}.filtro [aria-pressed=true],.filtro [aria-pressed=true]:hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.filtro button:focus-visible{outline:3px solid #4a78e8;outline-offset:3px}
+.galeria{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+.galeria li[hidden]{display:none}
+.galeria a{display:block;text-decoration:none}
+.galeria img{height:auto;border-radius:8px;margin-bottom:12px}
+.galeria strong{font-weight:500;font-size:20px;line-height:26px}.galeria a:hover strong{text-decoration:underline}
+.galeria span{display:block;font-size:16px;line-height:24px;color:var(--texto2)}
+.sobre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:end}
+.sobre h2+p{font-size:22px;line-height:32px;max-width:640px;margin:24px 0 0}
+.tec{display:grid;grid-template-columns:160px minmax(0,1fr);padding:16px 0;border-top:1px solid var(--linha);font-size:16px;line-height:24px}
+.tec span:first-child{color:var(--texto2)}
+.contato{background:var(--tinta);color:#fff;padding-bottom:40px}
+.contato h2{max-width:700px;margin-bottom:40px}
+footer{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:96px;font-size:16px;line-height:24px;color:var(--claro2)}
+@media(max-width:1180px){.inverso{grid-template-columns:1fr 1fr}.galeria{grid-template-columns:1fr 1fr}.casa{display:none}.largo,.sobre{grid-template-columns:1fr 1fr;gap:40px}.dupla .painel{height:480px}.abertura>img{opacity:.55}.painel img{width:min(314px,82%);height:auto}}
+@media(max-width:760px){
+body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-size:34px;line-height:38px}h3{font-size:26px;line-height:32px}
+.faixa{padding-block:72px}nav,.fala,.faixa{padding-inline:20px}nav div{gap:20px}
+.abertura{height:auto}.abertura>img.mesa{display:none}.abertura>img.celular{display:block;position:static;height:auto;aspect-ratio:390/420;opacity:1}
+.fala{padding-top:40px}.fala p{font-size:18px;line-height:28px;margin:20px 0 24px}
+#projetos h2{margin-bottom:32px}.largo,.dupla,.sobre{grid-template-columns:minmax(0,1fr);gap:28px}.inverso>video{order:0}.dupla{gap:56px}.largo{margin-bottom:56px}
+.painel{height:420px;padding-top:40px}.painel img{width:244px}
+.sobre h2+p{font-size:18px;line-height:28px;margin:16px 0 0}.tec{grid-template-columns:minmax(0,1fr)}
+.cinza h2+p{margin-bottom:32px}.galeria{gap:28px 14px}.galeria strong{font-size:17px;line-height:22px}.galeria span{font-size:14px;line-height:20px}footer{margin-top:64px;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.botao{transition:none}}
+</style></head><body>
+<header class="abertura"><img class="mesa" src="img/hero.webp" alt="Modelo 3D de uma casa gerado pelo Roomprint">
+<nav><a href="#inicio" id="inicio">Arthur Porcher</a><div><a href="#projetos">Aplicativos</a><a href="#sites">Sites</a><a href="#sobre">Sobre</a></div></nav>
+<div class="fala"><h1>Arthur<br>Porcher</h1><p>Desenvolvedor full stack. Faço aplicativos web para tarefas do dia a dia: medir uma casa, orçar um jardim, cuidar das contas de um prédio.</p>
+<div class="acoes"><a class="botao" href="#projetos">Ver projetos</a><a class="botao vazado" href="https://github.com/porcherm">Ver GitHub</a></div></div>
+<div class="cota casa"><i></i><span>7,12 m</span><i></i></div>
+<img class="celular" src="img/herom.webp" alt="Modelo 3D de uma casa gerado pelo Roomprint"></header>
+<main>
+<section class="faixa" id="projetos"><h2>Aplicativos</h2>
+<article class="largo"><video controls playsinline preload="none" width="1280" height="720" poster="img/roomprint-capa.webp" src="video/roomprint.mp4" aria-label="Vídeo de 22 segundos do Roomprint: das medidas à planta, ao modelo 3D e ao passeio por dentro"></video><div class="texto"><div class="cota"><i></i><span>sala de 4,95 × 4,20 m</span><i></i></div><h3>Roomprint</h3><p>Transforma as medidas de uma casa em planta 2D interativa e modelo 3D no navegador. Defini as ideias, medi os cômodos e validei cada etapa. O código foi escrito com IA.</p><p class="tecnico">O three.js só é baixado quando o 3D abre, para a página carregar mais rápido. O passeio em primeira pessoa tem colisão com as paredes.</p><p>JavaScript, SVG, three.js e Firebase</p><a href="https://planta-do-ape.web.app">Abrir o Roomprint</a><a href="https://github.com/porcherm/planta-casa">Ver o código</a></div></article>
+<article class="largo inverso"><video controls playsinline preload="none" width="1280" height="720" poster="img/resigest-capa.webp" src="video/resigest.mp4" aria-label="Vídeo de 20 segundos do ResiGest: caixa, cobranças e prestação de contas, com dados fictícios"></video><div class="texto"><div class="cota"><i></i><span>prédio de 6 apartamentos</span><i></i></div><h3>ResiGest</h3><p>Ajuda o síndico de um prédio pequeno a cuidar das contas: rateio, cobrança com Pix, inadimplência e prestação de contas.</p><p class="tecnico">No banco, cada síndico só acessa os dados do próprio prédio. Os valores ficam em centavos inteiros, para o rateio fechar exato. São 78 testes unitários.</p><p>React, TypeScript, Tailwind e Supabase</p><a href="https://resi-gest.vercel.app">Abrir o ResiGest</a></div></article>
+<div class="dupla">
+<article class="texto"><div class="painel"><img src="img/jard.webp" alt="Tela do orçamento de jardinagem com um terreno de 12 por 8 metros"></div><div class="cota"><i></i><span>terreno de 12 × 8 m</span><i></i></div><h3>Orçamento de jardinagem</h3><p>Calcula o valor do serviço pela área do terreno e monta a mensagem para enviar no WhatsApp. Foi feito para um jardineiro e funciona sem internet.</p><p class="tecnico">As regras de negócio ficam separadas da tela. São 274 testes unitários, além de testes de ponta a ponta com Playwright.</p><p>JavaScript, PWA e Firebase</p><a href="https://porcherm.github.io/orcamento-jardinagem/">Abrir o orçamento</a><a href="https://github.com/porcherm/orcamento-jardinagem">Ver o código</a></article>
+<article class="texto"><div class="painel mar"><img src="img/viagem.webp" alt="Capa do planejador de viagem com contagem de dias"></div><div class="cota"><i></i><span>5 dias de roteiro</span><i></i></div><h3>Planejamento de viagem</h3><p>Organiza o roteiro dia a dia, com paradas, trechos de carro, marés e mala. Abre no navegador, sem cadastro.</p><p class="tecnico">O álbum de fotos compartilhado usa login com Google e regras de acesso no Firestore. As fotos são reduzidas antes do envio.</p><p>TypeScript e Firebase</p><a href="https://planejamento-viagem-app.web.app">Abrir o planejador</a><a href="https://github.com/porcherm/Planejamento_Viagem">Ver o código</a></article></div></section>
+<section class="faixa cinza" id="sites"><h2>Conceitos de site para negócios locais</h2><p>São 18 estudos por iniciativa própria, feitos em Next.js e TypeScript, sem vínculo com as empresas. Cada um tem cores, tipografia e tom de voz próprios.</p>
+<div class="filtro" role="group" aria-label="Filtrar por ramo"><button type="button" data-f="" aria-pressed="true">Todos</button><button type="button" data-f="pet" aria-pressed="false">Pets</button><button type="button" data-f="beleza" aria-pressed="false">Barbearia e beleza</button><button type="button" data-f="flores" aria-pressed="false">Flores</button></div>
+<ul class="galeria">
+<li data-ramo="beleza"><a href="https://porcherm.github.io/champions-barbearia/"><img src="img/champions-barbearia.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Champions"><strong>Champions</strong></a><span>Barbearia</span></li>
+<li data-ramo="pet"><a href="https://porcherm.github.io/drops-pet-love/"><img src="img/drops-pet-love.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Drops Pet Love"><strong>Drops Pet Love</strong></a><span>Pet shop e veterinária</span></li>
+<li data-ramo="flores"><a href="https://porcherm.github.io/Fiore-Bella/"><img src="img/fiore-bella.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Fiore Bella"><strong>Fiore Bella</strong></a><span>Floricultura</span></li>
+<li data-ramo="beleza"><a href="https://porcherm.github.io/skelito-barbearia/"><img src="img/skelito-barbearia.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Skelíto"><strong>Skelíto</strong></a><span>Barbearia</span></li>
+<li data-ramo="pet"><a href="https://porcherm.github.io/manias-de-bicho/"><img src="img/manias-de-bicho.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Mania’s de Bicho"><strong>Mania’s de Bicho</strong></a><span>Pet shop</span></li>
+<li data-ramo="pet"><a href="https://porcherm.github.io/central-park-pets/"><img src="img/central-park-pets.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Central Park Pets"><strong>Central Park Pets</strong></a><span>Veterinária e estética animal</span></li>
+<li data-ramo="beleza"><a href="https://porcherm.github.io/studio-b/"><img src="img/studio-b.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Studio B"><strong>Studio B</strong></a><span>Salão e barbearia</span></li>
+<li data-ramo="pet"><a href="https://porcherm.github.io/skay-pet/"><img src="img/skay-pet.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Skay Pet"><strong>Skay Pet</strong></a><span>Banho e tosa</span></li>
+<li data-ramo="pet"><a href="https://porcherm.github.io/agropet-ritter/"><img src="img/agropet-ritter.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Agropet Ritter"><strong>Agropet Ritter</strong></a><span>Produtos para pets</span></li>
+<li data-ramo="beleza"><a href="https://porcherm.github.io/germanos-barbearia/"><img src="img/germanos-barbearia.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Germano’s"><strong>Germano’s</strong></a><span>Barbearia</span></li>
+<li data-ramo="pet"><a href="https://porcherm.github.io/petday/"><img src="img/petday.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Petday"><strong>Petday</strong></a><span>Banho e tosa</span></li>
+<li data-ramo="pet"><a href="https://porcherm.github.io/oi-toto-spa-pet/"><img src="img/oi-toto-spa-pet.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Oi Totó"><strong>Oi Totó</strong></a><span>Spa e estética pet</span></li>
+<li data-ramo="beleza"><a href="https://porcherm.github.io/gabi-hair/"><img src="img/gabi-hair.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Gabi Hair"><strong>Gabi Hair</strong></a><span>Barbearia</span></li>
+<li data-ramo="pet"><a href="https://porcherm.github.io/pet-peludo/"><img src="img/pet-peludo.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Pet Peludo"><strong>Pet Peludo</strong></a><span>Banho e estética animal</span></li>
+<li data-ramo="pet"><a href="https://porcherm.github.io/spatinhas-pet-shop/"><img src="img/spatinhas-pet-shop.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Spatinhas"><strong>Spatinhas</strong></a><span>Pet shop e adestramento</span></li>
+<li data-ramo="pet"><a href="https://porcherm.github.io/luxos-de-bicho/"><img src="img/luxos-de-bicho.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Luxos de Bicho"><strong>Luxos de Bicho</strong></a><span>Veterinária e pet shop</span></li>
+<li data-ramo="pet"><a href="https://porcherm.github.io/mimoso-pet-shop/"><img src="img/mimoso-pet-shop.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Mimoso"><strong>Mimoso</strong></a><span>Pet shop de bairro</span></li>
+<li data-ramo="pet"><a href="https://porcherm.github.io/amigo-cao/"><img src="img/amigo-cao.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Amigo Cão"><strong>Amigo Cão</strong></a><span>Banho, tosa e tele-busca</span></li>
+</ul></section>
+<section class="faixa sobre" id="sobre"><div><h2>Sobre mim</h2><p>Estudo Ciência da Computação na UniRitter e faço estágio como desenvolvedor full stack, no Rio Grande do Sul. Nas horas livres, crio projetos próprios por curiosidade.</p></div><div>
+<div class="tec"><span>Interface</span><span>React, TypeScript, JavaScript, HTML e CSS</span></div><div class="tec"><span>Servidor e dados</span><span>C#, Java, SQL Server e Kafka</span></div><div class="tec"><span>Ambiente</span><span>Docker</span></div></div></section></main>
+<section class="faixa contato" id="contato"><h2>Todos os códigos públicos estão no GitHub</h2><div class="acoes"><a class="botao" href="https://github.com/porcherm">Abrir meu GitHub</a></div>
+<footer><span>Arthur Porcher</span></footer></section>
+<script>
+{
+  // Preencha para os botões aparecerem no rodapé. Vazio, nada é mostrado.
+  const linkedin = '';
+  const email = '';
+
+  const acoes = document.querySelector('#contato .acoes');
+  for (const [texto, url] of [['LinkedIn', linkedin], [email, email && 'mailto:' + email]]) {
+    if (!url) continue;
+    const a = document.createElement('a');
+    a.className = 'botao vazado'; a.href = url; a.textContent = texto;
+    acoes.append(a);
+  }
+  const botoes = document.querySelectorAll('.filtro button');
+  for (const b of botoes) b.addEventListener('click', () => {
+    for (const x of botoes) x.setAttribute('aria-pressed', x === b);
+    for (const li of document.querySelectorAll('.galeria li')) li.hidden = b.dataset.f !== '' && li.dataset.ramo !== b.dataset.f;
+  });
+}
+</script>
+</body></html>
