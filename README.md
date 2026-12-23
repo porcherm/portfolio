@@ -40,9 +40,9 @@
 <td width="50%"><a href="https://planejamento-viagem-app.web.app"><img src="img/viagem-capa.webp" alt="Planejamento de viagem"></a></td>
 <td width="50%">
 <h3>Planejamento de viagem</h3>
-<p>Organiza o roteiro dia a dia, com paradas, trechos de carro, marés e mala.</p>
+<p>Organiza o roteiro dia a dia, com paradas, trechos de carro e mala, e mostra a melhor hora de ir pela maré baixa.</p>
 <p><sub>TypeScript e Firebase</sub></p>
-<p><a href="https://planejamento-viagem-app.web.app">Abrir</a> · <a href="https://github.com/porcherm/Planejamento_Viagem">Código</a></p>
+<p><a href="https://planejamento-viagem-app.web.app">Abrir</a> · <a href="https://github.com/porcherm/Planejamento_Viagem">Código</a> · <a href="video/viagem.mp4">Vídeo</a></p>
 </td>
 </tr>
 </table>
