@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://porcherm.github.io/portfolio/">
 <meta property="og:image" content="https://porcherm.github.io/portfolio/img/og.jpg">
-<meta name="claude:search" content="Portfólio pessoal de um desenvolvedor full stack, em uma única página. Mostra quatro aplicativos web e uma galeria de dezoito conceitos de site que pode ser filtrada por ramo, com telas reais, dois vídeos curtos e links. Abertura escura com o modelo 3D de uma casa e linhas de cota como assinatura visual. Também: site pessoal, landing page, vitrine de projetos.">
+<meta name="claude:search" content="Portfólio pessoal de um desenvolvedor full stack, em uma única página. Mostra quatro aplicativos web e uma galeria de dezoito conceitos de site que pode ser filtrada por ramo, com telas reais, três vídeos curtos e links. Abertura escura com o modelo 3D de uma casa e linhas de cota como assinatura visual. Também: site pessoal, landing page, vitrine de projetos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Familjen Grotesk";src:url(familjen.woff2) format("woff2");font-weight:400 700}
@@ -49,7 +49,9 @@ nav div{display:flex;gap:36px}
 .largo{display:grid;grid-template-columns:760px minmax(0,1fr);gap:80px;align-items:center;margin-bottom:88px}
 .largo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:var(--cinza)}
 .largo video:focus-visible{outline:3px solid #4a78e8;outline-offset:3px}
-.inverso{grid-template-columns:minmax(0,1fr) 760px}.inverso>video{order:1;border:1px solid var(--linha)}
+.inverso{grid-template-columns:minmax(0,1fr) 760px}.inverso>.painel{order:1;height:auto;aspect-ratio:16/9;padding-top:40px;margin:0}
+#projetos .largo:last-child{margin-bottom:0}
+.inverso>video{order:1;border:1px solid var(--linha)}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:56px 32px}
 .painel{height:560px;border-radius:8px;overflow:hidden;padding-top:56px;margin-bottom:28px;background:#d3e3c5}
 .mar{background:#bfe0e6}
@@ -73,14 +75,14 @@ nav div{display:flex;gap:36px}
 .contato{background:var(--tinta);color:#fff;padding-bottom:40px}
 .contato h2{max-width:700px;margin-bottom:40px}
 footer{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:96px;font-size:16px;line-height:24px;color:var(--claro2)}
-@media(max-width:1180px){.inverso{grid-template-columns:1fr 1fr}.galeria{grid-template-columns:1fr 1fr}.casa{display:none}.largo,.sobre{grid-template-columns:1fr 1fr;gap:40px}.dupla .painel{height:480px}.abertura>img{opacity:.55}.painel img{width:min(314px,82%);height:auto}}
+@media(max-width:1180px){.inverso{grid-template-columns:1fr 1fr}.galeria{grid-template-columns:1fr 1fr}.casa{display:none}.largo,.sobre{grid-template-columns:1fr 1fr;gap:40px}.abertura>img{opacity:.55}.painel img{width:min(314px,82%);height:auto}}
 @media(max-width:760px){
 body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-size:34px;line-height:38px}h3{font-size:26px;line-height:32px}
 .faixa{padding-block:72px}nav,.fala,.faixa{padding-inline:20px}nav div{gap:20px}
 .abertura{height:auto}.abertura>img.mesa{display:none}.abertura>img.celular{display:block;position:static;height:auto;aspect-ratio:390/420;opacity:1}
 .fala{padding-top:40px}.fala p{font-size:18px;line-height:28px;margin:20px 0 24px}
-#projetos h2{margin-bottom:32px}.largo,.dupla,.sobre{grid-template-columns:minmax(0,1fr);gap:28px}.inverso>video{order:0}.dupla{gap:56px}.largo{margin-bottom:56px}
-.painel{height:420px;padding-top:40px}.painel img{width:244px}
+#projetos h2{margin-bottom:32px}.largo,.dupla,.sobre{grid-template-columns:minmax(0,1fr);gap:28px}.inverso>video,.inverso>.painel{order:0}.dupla{gap:56px}.largo{margin-bottom:56px}
+.inverso>.painel{aspect-ratio:1;padding-top:32px}.painel img{width:244px}
 .sobre h2+p{font-size:18px;line-height:28px;margin:16px 0 0}.tec{grid-template-columns:minmax(0,1fr)}
 .cinza h2+p{margin-bottom:32px}.galeria{gap:28px 14px}.galeria strong{font-size:17px;line-height:22px}.galeria span{font-size:14px;line-height:20px}footer{margin-top:64px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.botao{transition:none}}
@@ -95,9 +97,8 @@ body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-
 <section class="faixa" id="projetos"><h2>Aplicativos</h2>
 <article class="largo"><video controls playsinline preload="none" width="1280" height="720" poster="img/roomprint-capa.webp" src="video/roomprint.mp4" aria-label="Vídeo de 22 segundos do Roomprint: das medidas à planta, ao modelo 3D e ao passeio por dentro"></video><div class="texto"><div class="cota"><i></i><span>sala de 4,95 × 4,20 m</span><i></i></div><h3>Roomprint</h3><p>Transforma as medidas de uma casa em planta 2D interativa e modelo 3D no navegador. Defini as ideias, medi os cômodos e validei cada etapa. O código foi escrito com IA.</p><p class="tecnico">O three.js só é baixado quando o 3D abre, para a página carregar mais rápido. O passeio em primeira pessoa tem colisão com as paredes.</p><p>JavaScript, SVG, three.js e Firebase</p><a href="https://planta-do-ape.web.app">Abrir o Roomprint</a><a href="https://github.com/porcherm/planta-casa">Ver o código</a></div></article>
 <article class="largo inverso"><video controls playsinline preload="none" width="1280" height="720" poster="img/resigest-capa.webp" src="video/resigest.mp4" aria-label="Vídeo de 20 segundos do ResiGest: caixa, cobranças e prestação de contas, com dados fictícios"></video><div class="texto"><div class="cota"><i></i><span>prédio de 6 apartamentos</span><i></i></div><h3>ResiGest</h3><p>Ajuda o síndico de um prédio pequeno a cuidar das contas: rateio, cobrança com Pix, inadimplência e prestação de contas.</p><p class="tecnico">No banco, cada síndico só acessa os dados do próprio prédio. Os valores ficam em centavos inteiros, para o rateio fechar exato. São 78 testes unitários.</p><p>React, TypeScript, Tailwind e Supabase</p><a href="https://resi-gest.vercel.app">Abrir o ResiGest</a></div></article>
-<div class="dupla">
-<article class="texto"><div class="painel"><img src="img/jard.webp" alt="Tela do orçamento de jardinagem com um terreno de 12 por 8 metros"></div><div class="cota"><i></i><span>terreno de 12 × 8 m</span><i></i></div><h3>Orçamento de jardinagem</h3><p>Calcula o valor do serviço pela área do terreno e monta a mensagem para enviar no WhatsApp. Foi feito para um jardineiro e funciona sem internet.</p><p class="tecnico">As regras de negócio ficam separadas da tela. São 274 testes unitários, além de testes de ponta a ponta com Playwright.</p><p>JavaScript, PWA e Firebase</p><a href="https://porcherm.github.io/orcamento-jardinagem/">Abrir o orçamento</a><a href="https://github.com/porcherm/orcamento-jardinagem">Ver o código</a></article>
-<article class="texto"><div class="painel mar"><img src="img/viagem.webp" alt="Capa do planejador de viagem com contagem de dias"></div><div class="cota"><i></i><span>5 dias de roteiro</span><i></i></div><h3>Planejamento de viagem</h3><p>Organiza o roteiro dia a dia, com paradas, trechos de carro, marés e mala. Abre no navegador, sem cadastro.</p><p class="tecnico">O álbum de fotos compartilhado usa login com Google e regras de acesso no Firestore. As fotos são reduzidas antes do envio.</p><p>TypeScript e Firebase</p><a href="https://planejamento-viagem-app.web.app">Abrir o planejador</a><a href="https://github.com/porcherm/Planejamento_Viagem">Ver o código</a></article></div></section>
+<article class="largo"><video controls playsinline preload="none" width="1280" height="720" poster="img/jardinagem-capa.webp" src="video/jardinagem.mp4" aria-label="Vídeo de 22 segundos do orçamento de jardinagem: da medida do terreno à aprovação do cliente, com dados fictícios"></video><div class="texto"><div class="cota"><i></i><span>terreno de 15 × 10 m</span><i></i></div><h3>Orçamento de jardinagem</h3><p>Calcula o serviço pela área do terreno e envia o orçamento em PDF no WhatsApp, com link para o cliente aprovar. Foi feito para um jardineiro e funciona sem internet.</p><p class="tecnico">As regras de negócio ficam separadas da tela. São 274 testes unitários, além de testes de ponta a ponta com Playwright.</p><p>JavaScript, PWA e Firebase</p><a href="https://porcherm.github.io/orcamento-jardinagem/">Abrir o orçamento</a><a href="https://github.com/porcherm/orcamento-jardinagem">Ver o código</a></div></article>
+<article class="largo inverso"><div class="painel mar"><img src="img/viagem.webp" alt="Capa do planejador de viagem com contagem de dias"></div><div class="texto"><div class="cota"><i></i><span>5 dias de roteiro</span><i></i></div><h3>Planejamento de viagem</h3><p>Organiza o roteiro dia a dia, com paradas, trechos de carro, marés e mala. Abre no navegador, sem cadastro.</p><p class="tecnico">O álbum de fotos compartilhado usa login com Google e regras de acesso no Firestore. As fotos são reduzidas antes do envio.</p><p>TypeScript e Firebase</p><a href="https://planejamento-viagem-app.web.app">Abrir o planejador</a><a href="https://github.com/porcherm/Planejamento_Viagem">Ver o código</a></div></article></section>
 <section class="faixa cinza" id="sites"><h2>Conceitos de site para negócios locais</h2><p>São 18 estudos por iniciativa própria, feitos em Next.js e TypeScript, sem vínculo com as empresas. Cada um tem cores, tipografia e tom de voz próprios.</p>
 <div class="filtro" role="group" aria-label="Filtrar por ramo"><button type="button" data-f="" aria-pressed="true">Todos</button><button type="button" data-f="pet" aria-pressed="false">Pets</button><button type="button" data-f="beleza" aria-pressed="false">Barbearia e beleza</button><button type="button" data-f="flores" aria-pressed="false">Flores</button></div>
 <ul class="galeria">
