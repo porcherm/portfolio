@@ -68,14 +68,6 @@ nav div{display:flex;gap:36px}
 .filtro button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .galeria{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
 .galeria li[hidden]{display:none}
-.expandir{width:100%;aspect-ratio:840/564;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid #565659;border-radius:8px;background:var(--papel);color:var(--tinta);font:inherit;cursor:pointer}
-.expandir::before{content:"+";display:grid;place-items:center;width:clamp(40px,5vw,64px);aspect-ratio:1;border:1px solid #929292;border-radius:8px;font:300 32px/1 Arial}
-.expandir:hover,.expandir:focus-visible{background:#242426;border-color:var(--tinta)}
-.expandir:is(:hover,:focus-visible)::before{background:var(--tinta);color:var(--papel)}
-.galeria li:has(.expandir[aria-expanded=true]){grid-column:1/-1;justify-self:center}
-.expandir[aria-expanded=true]{flex-direction:row;aspect-ratio:auto;padding:10px 18px}
-.expandir[aria-expanded=true]::before{content:"−";width:24px;border:none;font-size:22px}
-@media(max-width:760px){.expandir{font-size:14px;gap:5px}}
 .galeria a{display:block;text-decoration:none}
 .galeria img{height:auto;border-radius:8px;margin-bottom:12px}
 .galeria strong{font-weight:500;font-size:20px;line-height:26px}.galeria a:hover strong{text-decoration:underline}
@@ -99,8 +91,8 @@ body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-
 .cinza h2+p{margin-bottom:32px}.galeria{gap:28px 14px}.galeria strong{font-size:17px;line-height:22px}.galeria span{font-size:14px;line-height:20px}footer{margin-top:64px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.botao{transition:none}}
 </style>
-<link rel="stylesheet" href="flip-card.css">
-<script defer src="flip-card.js"></script>
+<link rel="stylesheet" href="card-swap.css">
+<script defer src="card-swap.js"></script>
 </head><body>
 <header class="abertura"><div class="shape-waves" aria-hidden="true"><canvas></canvas></div>
 <script defer src="wave-gpu.js"></script>
@@ -116,9 +108,15 @@ body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-
 <article class="largo"><video controls playsinline preload="none" width="1280" height="720" poster="img/jardinagem-capa.webp" src="video/jardinagem.mp4" aria-label="Vídeo de 22 segundos do orçamento de jardinagem: da medida do terreno à aprovação do cliente, com dados fictícios"></video><div class="texto"><div class="cota"><i></i><span>terreno de 15 × 10 m</span><i></i></div><h3>Orçamento de jardinagem</h3><p>Calcula o serviço pela área do terreno e envia o orçamento em PDF no WhatsApp, com link para o cliente aprovar. Foi feito para um jardineiro e funciona sem internet.</p><p class="tecnico">As regras de negócio ficam separadas da tela. São 274 testes unitários, além de testes de ponta a ponta com Playwright.</p><p>JavaScript, PWA e Firebase</p><a href="https://porcherm.github.io/orcamento-jardinagem/">Abrir o orçamento</a><a href="https://github.com/porcherm/orcamento-jardinagem">Ver o código</a></div></article>
 <article class="largo inverso"><video controls playsinline preload="none" width="1280" height="720" poster="img/viagem-capa.webp" src="video/viagem.mp4" aria-label="Vídeo de 22 segundos do planejamento de viagem: da maré baixa ao link compartilhado, com viagem fictícia"></video><div class="texto"><div class="cota"><i></i><span>5 dias de roteiro</span><i></i></div><h3>Planejamento de viagem</h3><p>Organiza o roteiro dia a dia, com paradas, trechos de carro e mala. Você informa a maré baixa e ele mostra a melhor hora de ir. Abre no navegador, sem cadastro.</p><p class="tecnico">O álbum de fotos compartilhado usa login com Google e regras de acesso no Firestore. As fotos são reduzidas antes do envio.</p><p>TypeScript e Firebase</p><a href="https://planejamento-viagem-app.web.app">Abrir o planejador</a><a href="https://github.com/porcherm/Planejamento_Viagem">Ver o código</a></div></article>
 <article class="largo"><video controls playsinline preload="none" width="1920" height="1080" poster="img/numa-capa.webp" src="video/numa.mp4" aria-label="Vídeo de 20 segundos do Numa sobre metas de calorias e registro de água"></video><div class="texto"><div class="cota"><i></i><span>metas de calorias e água</span><i></i></div><h3>Numa</h3><p>Diário alimentar para celular. Registre uma refeição por foto, por ditado ou pela busca de alimentos. Para cada item, o Numa mostra de onde vieram os valores nutricionais.</p><p class="tecnico">O diário funciona sem internet e permite salvar refeições frequentes, acompanhar o consumo de água e exportar o histórico.</p><p>React, TypeScript e Supabase</p></div></article></section>
-<section class="faixa cinza" id="sites"><h2>Conceitos de site para negócios locais</h2><p>São 18 estudos por iniciativa própria, feitos em Next.js e TypeScript, sem vínculo com as empresas. Cada um tem cores, tipografia e tom de voz próprios.</p>
+<section class="faixa cinza" id="sites"><div class="apresentacao"><h2>Conceitos de site para negócios locais</h2><p>São 18 estudos por iniciativa própria, feitos em Next.js e TypeScript, sem vínculo com as empresas. Cada um tem cores, tipografia e tom de voz próprios.</p>
 <div class="filtro" role="group" aria-label="Filtrar por ramo"><button type="button" data-f="" aria-pressed="true">Todos</button><button type="button" data-f="pet" aria-pressed="false">Pets</button><button type="button" data-f="beleza" aria-pressed="false">Barbearia e beleza</button><button type="button" data-f="flores" aria-pressed="false">Flores</button></div>
-<ul class="galeria" id="galeria">
+<div class="controles" hidden>
+<button type="button" aria-label="Site anterior">&#8592;</button>
+<output></output>
+<button type="button" aria-label="Próximo site">&#8594;</button>
+<button type="button" aria-label="Pausar troca automática"></button>
+</div></div>
+<ul class="galeria" id="galeria" aria-label="Sites por ramo">
 <li data-ramo="beleza"><a href="https://porcherm.github.io/champions-barbearia/"><img src="img/champions-barbearia.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Champions"><strong>Champions</strong></a><span>Barbearia</span></li>
 <li data-ramo="pet"><a href="https://porcherm.github.io/drops-pet-love/"><img src="img/drops-pet-love.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Drops Pet Love"><strong>Drops Pet Love</strong></a><span>Pet shop e veterinária</span></li>
 <li data-ramo="flores"><a href="https://porcherm.github.io/Fiore-Bella/"><img src="img/fiore-bella.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Fiore Bella"><strong>Fiore Bella</strong></a><span>Floricultura</span></li>
@@ -137,7 +135,6 @@ body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-
 <li data-ramo="pet"><a href="https://porcherm.github.io/luxos-de-bicho/"><img src="img/luxos-de-bicho.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Luxos de Bicho"><strong>Luxos de Bicho</strong></a><span>Veterinária e pet shop</span></li>
 <li data-ramo="pet"><a href="https://porcherm.github.io/mimoso-pet-shop/"><img src="img/mimoso-pet-shop.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Mimoso"><strong>Mimoso</strong></a><span>Pet shop de bairro</span></li>
 <li data-ramo="pet"><a href="https://porcherm.github.io/amigo-cao/"><img src="img/amigo-cao.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Amigo Cão"><strong>Amigo Cão</strong></a><span>Banho, tosa e tele-busca</span></li>
-<li hidden><button type="button" class="expandir" aria-controls="galeria" aria-expanded="false"></button></li>
 </ul></section>
 <section class="faixa sobre" id="sobre"><div><h2>Sobre mim</h2><p>Estudo Ciência da Computação na UniRitter e faço estágio como desenvolvedor full stack, no Rio Grande do Sul. Nas horas livres, crio projetos próprios por curiosidade.</p></div><div>
 <div class="tec"><span>Interface</span><span>React, TypeScript, JavaScript, HTML e CSS</span></div><div class="tec"><span>Servidor e dados</span><span>C#, Java, SQL Server e Kafka</span></div><div class="tec"><span>Ambiente</span><span>Docker</span></div></div></section></main>
@@ -156,31 +153,6 @@ body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-
     a.className = 'botao vazado'; a.href = url; a.textContent = texto;
     acoes.append(a);
   }
-  const botoes = document.querySelectorAll('.filtro button');
-  const sites = [...document.querySelectorAll('.galeria [data-ramo]')];
-  const expandir = document.querySelector('.expandir');
-  const limite = 5;
-  let resultados = sites;
-  function mostrarSites(aberto) {
-    resultados.forEach((item, i) => item.hidden = !aberto && i >= limite);
-    expandir.parentElement.hidden = resultados.length <= limite;
-    expandir.setAttribute('aria-expanded', aberto);
-    expandir.textContent = aberto ? 'Mostrar menos' : 'Ver mais ' + (resultados.length - limite) + ' sites';
-  }
-  expandir.addEventListener('click', () => {
-    const abrir = expandir.getAttribute('aria-expanded') === 'false';
-    mostrarSites(abrir);
-    const destino = abrir ? resultados[limite].querySelector('button, a') : expandir;
-    destino.focus({preventScroll:true});
-    destino.scrollIntoView({block:'nearest',behavior:'instant'});
-  });
-  for (const b of botoes) b.addEventListener('click', () => {
-    for (const x of botoes) x.setAttribute('aria-pressed', x === b);
-    resultados = sites.filter(item => !b.dataset.f || item.dataset.ramo === b.dataset.f);
-    for (const item of sites) item.hidden = true;
-    mostrarSites(false);
-  });
-  mostrarSites(false);
 }
 </script>
 </body></html>
