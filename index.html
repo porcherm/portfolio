@@ -98,7 +98,10 @@ body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-
 .sobre h2+p{font-size:18px;line-height:28px;margin:16px 0 0}.tec{grid-template-columns:minmax(0,1fr)}
 .cinza h2+p{margin-bottom:32px}.galeria{gap:28px 14px}.galeria strong{font-size:17px;line-height:22px}.galeria span{font-size:14px;line-height:20px}footer{margin-top:64px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.botao{transition:none}}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="flip-card.css">
+<script defer src="flip-card.js"></script>
+</head><body>
 <header class="abertura"><div class="shape-waves" aria-hidden="true"><canvas></canvas></div>
 <script defer src="wave-gpu.js"></script>
 <script defer src="ShapeWaves.js"></script>
@@ -167,7 +170,7 @@ body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-
   expandir.addEventListener('click', () => {
     const abrir = expandir.getAttribute('aria-expanded') === 'false';
     mostrarSites(abrir);
-    const destino = abrir ? resultados[limite].querySelector('a') : expandir;
+    const destino = abrir ? resultados[limite].querySelector('button, a') : expandir;
     destino.focus({preventScroll:true});
     destino.scrollIntoView({block:'nearest',behavior:'instant'});
   });
