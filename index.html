@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://porcherm.github.io/portfolio/">
 <meta property="og:image" content="https://porcherm.github.io/portfolio/img/og.jpg">
-<meta name="claude:search" content="Portfólio pessoal de um desenvolvedor full stack, em uma única página. Mostra cinco aplicativos web e uma galeria de dezoito conceitos de site que pode ser filtrada por ramo, com telas reais, cinco vídeos curtos e links. Abertura escura com raios de luz e partículas e linhas de cota como assinatura visual. Também: site pessoal, landing page, vitrine de projetos.">
+<meta name="claude:search" content="Portfólio pessoal de um desenvolvedor full stack, em uma única página. Mostra cinco aplicativos web e uma galeria de dezoito conceitos de site que pode ser filtrada por ramo, com telas reais, cinco vídeos curtos e links. Abertura escura com formas geométricas e linhas de cota como assinatura visual. Também: site pessoal, landing page, vitrine de projetos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Familjen Grotesk";src:url(familjen.woff2) format("woff2");font-weight:400 700}
@@ -26,10 +26,10 @@ a:focus-visible{outline:3px solid #6baaff;outline-offset:3px}
 img{display:block;width:100%;object-fit:cover}
 .faixa{padding:120px max(24px,calc((100% - 1280px)/2))}
 .abertura{position:relative;height:820px;background:var(--papel);color:#fff;overflow:hidden}
-.particle-rays{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#245bbb,transparent 65%)}
-.particle-rays{mask-image:linear-gradient(black 60%,transparent)}
-.particle-rays.ready{background:none}
-.abertura:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#070e1cbf,transparent 62%);z-index:0}
+@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:500}
+.shape-waves{position:absolute;inset:0;pointer-events:none;background:#0b0b0c;mask-image:linear-gradient(black 75%,transparent)}
+.shape-waves canvas{width:100%;height:100%;display:block}
+.abertura:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 75%,var(--papel)),linear-gradient(90deg,#0b0b0cf5 5%,#0b0b0cc9 32%,transparent 60%),linear-gradient(#0b0b0cbb,transparent 18%)}
 .abertura nav,.abertura .fala{z-index:1}
 nav{position:relative;display:flex;justify-content:space-between;align-items:center;padding:20px max(24px,calc((100% - 1280px)/2));font-weight:500;font-size:17px;line-height:24px}
 nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--piso)}
@@ -83,7 +83,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:96px;font-size:16px;
 @media(max-width:760px){
 body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-size:34px;line-height:38px}h3{font-size:26px;line-height:32px}
 .faixa{padding-block:72px}nav,.fala,.faixa{padding-inline:20px}nav div{gap:20px}
-.abertura{height:auto;min-height:600px;padding-bottom:80px}.abertura:after{background:linear-gradient(#070e1c66,#070e1c99 60%,transparent)}
+.abertura{height:auto;padding-bottom:300px;background:linear-gradient(#0b0b0c 75%,var(--papel))}.shape-waves{top:auto;height:320px}.abertura:after{background:linear-gradient(#0b0b0c,transparent 30%);top:auto;height:320px}
 .fala{padding-top:40px}.fala p{font-size:18px;line-height:28px;margin:20px 0 24px}
 #projetos h2{margin-bottom:32px}.largo,.dupla,.sobre{grid-template-columns:minmax(0,1fr);gap:28px}.inverso>video,.inverso>.painel{order:0}.dupla{gap:56px}.largo{margin-bottom:56px}
 .inverso>.painel{aspect-ratio:1;padding-top:32px}.painel img{width:244px}
@@ -91,8 +91,9 @@ body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-
 .cinza h2+p{margin-bottom:32px}.galeria{gap:28px 14px}.galeria strong{font-size:17px;line-height:22px}.galeria span{font-size:14px;line-height:20px}footer{margin-top:64px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.botao{transition:none}}
 </style></head><body>
-<header class="abertura"><canvas class="particle-rays" aria-hidden="true"></canvas>
-<script defer src="ParticleRays.js"></script>
+<header class="abertura"><div class="shape-waves" aria-hidden="true"><canvas></canvas></div>
+<script defer src="wave-gpu.js"></script>
+<script defer src="ShapeWaves.js"></script>
 <nav><a href="#inicio" id="inicio">Arthur Porcher</a><div><a href="#projetos">Aplicativos</a><a href="#sites">Sites</a><a href="#sobre">Sobre</a></div></nav>
 <div class="fala"><h1>Arthur<br>Porcher</h1><p>Desenvolvedor full stack. Faço aplicativos web para tarefas do dia a dia: medir uma casa, orçar um jardim, cuidar das contas de um prédio.</p>
 <div class="acoes"><a class="botao" href="#projetos">Ver projetos</a><a class="botao vazado" href="https://github.com/porcherm">Ver GitHub</a></div></div>
