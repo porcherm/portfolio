@@ -300,8 +300,8 @@ function rgb(hex) {
 }
 
 function ParticleRays(canvas, {
-  color = '#ff4d3d',
-  particleColor = '#ff9270',
+  color = '#4285ff',
+  particleColor = '#94d6ff',
   intensity = 1,
   spread = 1,
   length = 1,

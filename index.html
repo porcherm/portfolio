@@ -7,13 +7,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://porcherm.github.io/portfolio/">
 <meta property="og:image" content="https://porcherm.github.io/portfolio/img/og.jpg">
-<meta name="claude:search" content="Portfólio pessoal de um desenvolvedor full stack, em uma única página. Mostra quatro aplicativos web e uma galeria de dezoito conceitos de site que pode ser filtrada por ramo, com telas reais, quatro vídeos curtos e links. Abertura escura com raios de luz e part?culas e linhas de cota como assinatura visual. Também: site pessoal, landing page, vitrine de projetos.">
+<meta name="claude:search" content="Portfólio pessoal de um desenvolvedor full stack, em uma única página. Mostra cinco aplicativos web e uma galeria de dezoito conceitos de site que pode ser filtrada por ramo, com telas reais, cinco vídeos curtos e links. Abertura escura com raios de luz e partículas e linhas de cota como assinatura visual. Também: site pessoal, landing page, vitrine de projetos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Familjen Grotesk";src:url(familjen.woff2) format("woff2");font-weight:400 700}
-:root{color-scheme:light;--tinta:#0e0f11;--papel:#fff;--cinza:#eeeeec;--texto2:#55585e;--linha:#d3d4d3;--piso:#a9c2ff;--claro2:#b9bcc4}
+:root{color-scheme:dark;--tinta:#f1f6ff;--papel:#070e1c;--cinza:#0e1b31;--texto2:#b2c3dc;--linha:#2c405e;--piso:#90c6ff;--claro2:#b2c3dc}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
 body{margin:0;background:var(--papel);color:var(--tinta);font:18px/28px "Familjen Grotesk",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0;font-weight:400}
 h1,h2,h3{font-weight:500;text-wrap:balance}
@@ -21,23 +22,25 @@ h1{font-size:76px;line-height:76px;letter-spacing:-1.5px}
 h2{font-size:48px;line-height:54px;letter-spacing:-.8px}
 h3{font-size:32px;line-height:38px;letter-spacing:-.3px}
 a{color:inherit;text-underline-offset:4px}
-a:focus-visible{outline:3px solid #4a78e8;outline-offset:3px}
+a:focus-visible{outline:3px solid #6baaff;outline-offset:3px}
 img{display:block;width:100%;object-fit:cover}
 .faixa{padding:120px max(24px,calc((100% - 1280px)/2))}
-.abertura{position:relative;height:820px;background:var(--tinta);color:#fff;overflow:hidden}
-.particle-rays{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#a63525,transparent 65%)}
+.abertura{position:relative;height:820px;background:var(--papel);color:#fff;overflow:hidden}
+.particle-rays{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#245bbb,transparent 65%)}
+.particle-rays{mask-image:linear-gradient(black 60%,transparent)}
 .particle-rays.ready{background:none}
-.abertura:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0e0f11bf,transparent 62%);z-index:0}
+.abertura:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#070e1cbf,transparent 62%);z-index:0}
 .abertura nav,.abertura .fala{z-index:1}
 nav{position:relative;display:flex;justify-content:space-between;align-items:center;padding:20px max(24px,calc((100% - 1280px)/2));font-weight:500;font-size:17px;line-height:24px}
-nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--piso)}
 nav div{display:flex;gap:36px}
 .fala{position:relative;padding:104px max(24px,calc((100% - 1280px)/2)) 0}
 .fala p{font-size:22px;line-height:32px;max-width:500px;margin:28px 0 36px}
 .acoes{display:flex;gap:12px;flex-wrap:wrap}
-.botao{display:inline-block;padding:14px 24px;border-radius:6px;background:var(--piso);color:var(--tinta);font-weight:500;font-size:17px;line-height:24px;text-decoration:none;transition:background-color .15s}
+.botao{display:inline-block;padding:14px 24px;border-radius:6px;background:var(--piso);color:var(--papel);font-weight:500;font-size:17px;line-height:24px;text-decoration:none;transition:background-color .15s}
 .botao:hover{background:#c6d7ff}
-.vazado{background:var(--tinta);color:#fff;border:1px solid var(--claro2);padding:13px 23px}.vazado:hover{background:#2a2c31}
+.vazado{background:var(--papel);color:#fff;border:1px solid var(--claro2);padding:13px 23px}.vazado:hover{background:#172d4b}
+.cota,.texto>a{color:var(--piso)}
 .cota{display:flex;align-items:center;gap:12px;font-weight:500;font-size:14px;line-height:20px;margin-bottom:16px}
 .cota i{flex:1;height:12px;position:relative;min-width:12px}
 .cota i::before{content:"";position:absolute;left:0;right:0;top:5px;height:1.5px;background:currentColor}
@@ -49,20 +52,20 @@ nav div{display:flex;gap:36px}
 .texto .tecnico{font-size:16px;line-height:24px;color:var(--tinta);margin-top:12px}
 .largo{display:grid;grid-template-columns:760px minmax(0,1fr);gap:80px;align-items:center;margin-bottom:88px}
 .largo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:var(--cinza)}
-.largo video:focus-visible{outline:3px solid #4a78e8;outline-offset:3px}
+.largo video:focus-visible{outline:3px solid #6baaff;outline-offset:3px}
 .inverso{grid-template-columns:minmax(0,1fr) 760px}.inverso>.painel{order:1;height:auto;aspect-ratio:16/9;padding-top:40px;margin:0}
 #projetos .largo:last-child{margin-bottom:0}
 .inverso>video{order:1;border:1px solid var(--linha)}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:56px 32px}
-.painel{height:560px;border-radius:8px;overflow:hidden;padding-top:56px;margin-bottom:28px;background:#d3e3c5}
-.mar{background:#bfe0e6}
-.painel img{width:314px;height:629px;margin:auto;border:7px solid var(--tinta);border-radius:34px}
-.cinza{background:var(--cinza)}
+.painel{height:560px;border-radius:8px;overflow:hidden;padding-top:56px;margin-bottom:28px;background:#15333d}
+.mar{background:#142e50}
+.painel img{width:314px;height:629px;margin:auto;border:7px solid var(--papel);border-radius:34px}
+.cinza{background:linear-gradient(var(--papel),var(--cinza) 120px calc(100% - 120px),var(--papel))}
 .cinza h2+p{max-width:640px;margin:16px 0 32px;color:var(--texto2)}
 .filtro{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-.filtro button{font:500 16px/24px inherit;font-family:inherit;padding:10px 18px;border:1px solid #a9abad;border-radius:6px;background:none;color:inherit;cursor:pointer}
-.filtro button:hover{background:#e0e0de}.filtro [aria-pressed=true],.filtro [aria-pressed=true]:hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
-.filtro button:focus-visible{outline:3px solid #4a78e8;outline-offset:3px}
+.filtro button{font:500 16px/24px inherit;font-family:inherit;padding:10px 18px;border:1px solid #486184;border-radius:6px;background:none;color:inherit;cursor:pointer}
+.filtro button:hover{background:#1b3457}.filtro [aria-pressed=true],.filtro [aria-pressed=true]:hover{background:var(--piso);border-color:var(--piso);color:var(--papel)}
+.filtro button:focus-visible{outline:3px solid #6baaff;outline-offset:3px}
 .galeria{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
 .galeria li[hidden]{display:none}
 .galeria a{display:block;text-decoration:none}
@@ -73,14 +76,14 @@ nav div{display:flex;gap:36px}
 .sobre h2+p{font-size:22px;line-height:32px;max-width:640px;margin:24px 0 0}
 .tec{display:grid;grid-template-columns:160px minmax(0,1fr);padding:16px 0;border-top:1px solid var(--linha);font-size:16px;line-height:24px}
 .tec span:first-child{color:var(--texto2)}
-.contato{background:var(--tinta);color:#fff;padding-bottom:40px}
+.contato{background:radial-gradient(ellipse at 50% 110%,#133465,transparent 75%);color:#fff;padding-bottom:40px}
 .contato h2{max-width:700px;margin-bottom:40px}
 footer{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:96px;font-size:16px;line-height:24px;color:var(--claro2)}
 @media(max-width:1180px){.inverso{grid-template-columns:1fr 1fr}.galeria{grid-template-columns:1fr 1fr}.largo,.sobre{grid-template-columns:1fr 1fr;gap:40px}.painel img{width:min(314px,82%);height:auto}}
 @media(max-width:760px){
 body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-size:34px;line-height:38px}h3{font-size:26px;line-height:32px}
 .faixa{padding-block:72px}nav,.fala,.faixa{padding-inline:20px}nav div{gap:20px}
-.abertura{height:auto;min-height:600px;padding-bottom:80px}.abertura:after{background:linear-gradient(#0e0f1166,#0e0f1199 60%,transparent)}
+.abertura{height:auto;min-height:600px;padding-bottom:80px}.abertura:after{background:linear-gradient(#070e1c66,#070e1c99 60%,transparent)}
 .fala{padding-top:40px}.fala p{font-size:18px;line-height:28px;margin:20px 0 24px}
 #projetos h2{margin-bottom:32px}.largo,.dupla,.sobre{grid-template-columns:minmax(0,1fr);gap:28px}.inverso>video,.inverso>.painel{order:0}.dupla{gap:56px}.largo{margin-bottom:56px}
 .inverso>.painel{aspect-ratio:1;padding-top:32px}.painel img{width:244px}
@@ -99,7 +102,8 @@ body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-
 <article class="largo"><video controls playsinline preload="none" width="1280" height="720" poster="img/roomprint-capa.webp" src="video/roomprint.mp4" aria-label="Vídeo de 22 segundos do Roomprint: das medidas à planta, ao modelo 3D e ao passeio por dentro"></video><div class="texto"><div class="cota"><i></i><span>sala de 4,95 × 4,20 m</span><i></i></div><h3>Roomprint</h3><p>Transforma as medidas de uma casa em planta 2D interativa e modelo 3D no navegador. Defini as ideias, medi os cômodos e validei cada etapa. O código foi escrito com IA.</p><p class="tecnico">O three.js só é baixado quando o 3D abre, para a página carregar mais rápido. O passeio em primeira pessoa tem colisão com as paredes.</p><p>JavaScript, SVG, three.js e Firebase</p><a href="https://planta-do-ape.web.app">Abrir o Roomprint</a><a href="https://github.com/porcherm/planta-casa">Ver o código</a></div></article>
 <article class="largo inverso"><video controls playsinline preload="none" width="1280" height="720" poster="img/resigest-capa.webp" src="video/resigest.mp4" aria-label="Vídeo de 20 segundos do ResiGest: caixa, cobranças e prestação de contas, com dados fictícios"></video><div class="texto"><div class="cota"><i></i><span>prédio de 6 apartamentos</span><i></i></div><h3>ResiGest</h3><p>Ajuda o síndico de um prédio pequeno a cuidar das contas: rateio, cobrança com Pix, inadimplência e prestação de contas.</p><p class="tecnico">No banco, cada síndico só acessa os dados do próprio prédio. Os valores ficam em centavos inteiros, para o rateio fechar exato. São 78 testes unitários.</p><p>React, TypeScript, Tailwind e Supabase</p><a href="https://resi-gest.vercel.app">Abrir o ResiGest</a></div></article>
 <article class="largo"><video controls playsinline preload="none" width="1280" height="720" poster="img/jardinagem-capa.webp" src="video/jardinagem.mp4" aria-label="Vídeo de 22 segundos do orçamento de jardinagem: da medida do terreno à aprovação do cliente, com dados fictícios"></video><div class="texto"><div class="cota"><i></i><span>terreno de 15 × 10 m</span><i></i></div><h3>Orçamento de jardinagem</h3><p>Calcula o serviço pela área do terreno e envia o orçamento em PDF no WhatsApp, com link para o cliente aprovar. Foi feito para um jardineiro e funciona sem internet.</p><p class="tecnico">As regras de negócio ficam separadas da tela. São 274 testes unitários, além de testes de ponta a ponta com Playwright.</p><p>JavaScript, PWA e Firebase</p><a href="https://porcherm.github.io/orcamento-jardinagem/">Abrir o orçamento</a><a href="https://github.com/porcherm/orcamento-jardinagem">Ver o código</a></div></article>
-<article class="largo inverso"><video controls playsinline preload="none" width="1280" height="720" poster="img/viagem-capa.webp" src="video/viagem.mp4" aria-label="Vídeo de 22 segundos do planejamento de viagem: da maré baixa ao link compartilhado, com viagem fictícia"></video><div class="texto"><div class="cota"><i></i><span>5 dias de roteiro</span><i></i></div><h3>Planejamento de viagem</h3><p>Organiza o roteiro dia a dia, com paradas, trechos de carro e mala. Você informa a maré baixa e ele mostra a melhor hora de ir. Abre no navegador, sem cadastro.</p><p class="tecnico">O álbum de fotos compartilhado usa login com Google e regras de acesso no Firestore. As fotos são reduzidas antes do envio.</p><p>TypeScript e Firebase</p><a href="https://planejamento-viagem-app.web.app">Abrir o planejador</a><a href="https://github.com/porcherm/Planejamento_Viagem">Ver o código</a></div></article></section>
+<article class="largo inverso"><video controls playsinline preload="none" width="1280" height="720" poster="img/viagem-capa.webp" src="video/viagem.mp4" aria-label="Vídeo de 22 segundos do planejamento de viagem: da maré baixa ao link compartilhado, com viagem fictícia"></video><div class="texto"><div class="cota"><i></i><span>5 dias de roteiro</span><i></i></div><h3>Planejamento de viagem</h3><p>Organiza o roteiro dia a dia, com paradas, trechos de carro e mala. Você informa a maré baixa e ele mostra a melhor hora de ir. Abre no navegador, sem cadastro.</p><p class="tecnico">O álbum de fotos compartilhado usa login com Google e regras de acesso no Firestore. As fotos são reduzidas antes do envio.</p><p>TypeScript e Firebase</p><a href="https://planejamento-viagem-app.web.app">Abrir o planejador</a><a href="https://github.com/porcherm/Planejamento_Viagem">Ver o código</a></div></article>
+<article class="largo"><video controls playsinline preload="none" width="1920" height="1080" poster="img/numa-capa.webp" src="video/numa.mp4" aria-label="Vídeo de 20 segundos do Numa sobre metas de calorias e registro de água"></video><div class="texto"><div class="cota"><i></i><span>metas de calorias e água</span><i></i></div><h3>Numa</h3><p>Diário alimentar para celular. Registre uma refeição por foto, por ditado ou pela busca de alimentos. Para cada item, o Numa mostra de onde vieram os valores nutricionais.</p><p class="tecnico">O diário funciona sem internet e permite salvar refeições frequentes, acompanhar o consumo de água e exportar o histórico.</p><p>React, TypeScript e Supabase</p></div></article></section>
 <section class="faixa cinza" id="sites"><h2>Conceitos de site para negócios locais</h2><p>São 18 estudos por iniciativa própria, feitos em Next.js e TypeScript, sem vínculo com as empresas. Cada um tem cores, tipografia e tom de voz próprios.</p>
 <div class="filtro" role="group" aria-label="Filtrar por ramo"><button type="button" data-f="" aria-pressed="true">Todos</button><button type="button" data-f="pet" aria-pressed="false">Pets</button><button type="button" data-f="beleza" aria-pressed="false">Barbearia e beleza</button><button type="button" data-f="flores" aria-pressed="false">Flores</button></div>
 <ul class="galeria">
