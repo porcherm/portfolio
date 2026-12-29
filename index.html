@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Familjen Grotesk";src:url(familjen.woff2) format("woff2");font-weight:400 700}
-:root{color-scheme:dark;--tinta:#f1f6ff;--papel:#070e1c;--cinza:#0e1b31;--texto2:#b2c3dc;--linha:#2c405e;--piso:#90c6ff;--claro2:#b2c3dc}
+:root{color-scheme:dark;--tinta:#f5f5f6;--papel:#0b0b0c;--cinza:#161617;--texto2:#bebec1;--linha:#38383b;--piso:#f4f4f5;--claro2:#bebec1}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
@@ -22,7 +22,7 @@ h1{font-size:76px;line-height:76px;letter-spacing:-1.5px}
 h2{font-size:48px;line-height:54px;letter-spacing:-.8px}
 h3{font-size:32px;line-height:38px;letter-spacing:-.3px}
 a{color:inherit;text-underline-offset:4px}
-a:focus-visible{outline:3px solid #6baaff;outline-offset:3px}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 img{display:block;width:100%;object-fit:cover}
 .faixa{padding:120px max(24px,calc((100% - 1280px)/2))}
 .abertura{position:relative;height:820px;background:var(--papel);color:#fff;overflow:hidden}
@@ -32,15 +32,15 @@ img{display:block;width:100%;object-fit:cover}
 .abertura:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 75%,var(--papel)),linear-gradient(90deg,#0b0b0cf5 5%,#0b0b0cc9 32%,transparent 60%),linear-gradient(#0b0b0cbb,transparent 18%)}
 .abertura nav,.abertura .fala{z-index:1}
 nav{position:relative;display:flex;justify-content:space-between;align-items:center;padding:20px max(24px,calc((100% - 1280px)/2));font-weight:500;font-size:17px;line-height:24px}
-nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--piso)}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--texto2)}
 nav div{display:flex;gap:36px}
 .fala{position:relative;padding:104px max(24px,calc((100% - 1280px)/2)) 0}
 .fala p{font-size:22px;line-height:32px;max-width:500px;margin:28px 0 36px}
 .acoes{display:flex;gap:12px;flex-wrap:wrap}
 .botao{display:inline-block;padding:14px 24px;border-radius:6px;background:var(--piso);color:var(--papel);font-weight:500;font-size:17px;line-height:24px;text-decoration:none;transition:background-color .15s}
-.botao:hover{background:#c6d7ff}
-.vazado{background:var(--papel);color:#fff;border:1px solid var(--claro2);padding:13px 23px}.vazado:hover{background:#172d4b}
-.cota,.texto>a{color:var(--piso)}
+.botao:hover{background:#d2d2d5}
+.vazado{background:var(--papel);color:#fff;border:1px solid var(--claro2);padding:13px 23px}.vazado:hover{background:#28282b}
+.cota{color:var(--texto2)}.texto>a{color:var(--piso)}.texto>a:hover{color:var(--texto2)}
 .cota{display:flex;align-items:center;gap:12px;font-weight:500;font-size:14px;line-height:20px;margin-bottom:16px}
 .cota i{flex:1;height:12px;position:relative;min-width:12px}
 .cota i::before{content:"";position:absolute;left:0;right:0;top:5px;height:1.5px;background:currentColor}
@@ -52,22 +52,30 @@ nav div{display:flex;gap:36px}
 .texto .tecnico{font-size:16px;line-height:24px;color:var(--tinta);margin-top:12px}
 .largo{display:grid;grid-template-columns:760px minmax(0,1fr);gap:80px;align-items:center;margin-bottom:88px}
 .largo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:var(--cinza)}
-.largo video:focus-visible{outline:3px solid #6baaff;outline-offset:3px}
+.largo video:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .inverso{grid-template-columns:minmax(0,1fr) 760px}.inverso>.painel{order:1;height:auto;aspect-ratio:16/9;padding-top:40px;margin:0}
 #projetos .largo:last-child{margin-bottom:0}
 .inverso>video{order:1;border:1px solid var(--linha)}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:56px 32px}
-.painel{height:560px;border-radius:8px;overflow:hidden;padding-top:56px;margin-bottom:28px;background:#15333d}
-.mar{background:#142e50}
+.painel{height:560px;border-radius:8px;overflow:hidden;padding-top:56px;margin-bottom:28px;background:#242426}
+.mar{background:#1e1e20}
 .painel img{width:314px;height:629px;margin:auto;border:7px solid var(--papel);border-radius:34px}
 .cinza{background:linear-gradient(var(--papel),var(--cinza) 120px calc(100% - 120px),var(--papel))}
 .cinza h2+p{max-width:640px;margin:16px 0 32px;color:var(--texto2)}
 .filtro{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-.filtro button{font:500 16px/24px inherit;font-family:inherit;padding:10px 18px;border:1px solid #486184;border-radius:6px;background:none;color:inherit;cursor:pointer}
-.filtro button:hover{background:#1b3457}.filtro [aria-pressed=true],.filtro [aria-pressed=true]:hover{background:var(--piso);border-color:var(--piso);color:var(--papel)}
-.filtro button:focus-visible{outline:3px solid #6baaff;outline-offset:3px}
+.filtro button{font:500 16px/24px inherit;font-family:inherit;padding:10px 18px;border:1px solid #717175;border-radius:6px;background:none;color:inherit;cursor:pointer}
+.filtro button:hover{background:#29292c}.filtro [aria-pressed=true],.filtro [aria-pressed=true]:hover{background:var(--piso);border-color:var(--piso);color:var(--papel)}
+.filtro button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .galeria{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
 .galeria li[hidden]{display:none}
+.expandir{width:100%;aspect-ratio:840/564;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid #565659;border-radius:8px;background:var(--papel);color:var(--tinta);font:inherit;cursor:pointer}
+.expandir::before{content:"+";display:grid;place-items:center;width:clamp(40px,5vw,64px);aspect-ratio:1;border:1px solid #929292;border-radius:8px;font:300 32px/1 Arial}
+.expandir:hover,.expandir:focus-visible{background:#242426;border-color:var(--tinta)}
+.expandir:is(:hover,:focus-visible)::before{background:var(--tinta);color:var(--papel)}
+.galeria li:has(.expandir[aria-expanded=true]){grid-column:1/-1;justify-self:center}
+.expandir[aria-expanded=true]{flex-direction:row;aspect-ratio:auto;padding:10px 18px}
+.expandir[aria-expanded=true]::before{content:"−";width:24px;border:none;font-size:22px}
+@media(max-width:760px){.expandir{font-size:14px;gap:5px}}
 .galeria a{display:block;text-decoration:none}
 .galeria img{height:auto;border-radius:8px;margin-bottom:12px}
 .galeria strong{font-weight:500;font-size:20px;line-height:26px}.galeria a:hover strong{text-decoration:underline}
@@ -76,14 +84,14 @@ nav div{display:flex;gap:36px}
 .sobre h2+p{font-size:22px;line-height:32px;max-width:640px;margin:24px 0 0}
 .tec{display:grid;grid-template-columns:160px minmax(0,1fr);padding:16px 0;border-top:1px solid var(--linha);font-size:16px;line-height:24px}
 .tec span:first-child{color:var(--texto2)}
-.contato{background:radial-gradient(ellipse at 50% 110%,#133465,transparent 75%);color:#fff;padding-bottom:40px}
+.contato{background:radial-gradient(ellipse at 50% 110%,#28282b,transparent 75%);color:#fff;padding-bottom:40px}
 .contato h2{max-width:700px;margin-bottom:40px}
 footer{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:96px;font-size:16px;line-height:24px;color:var(--claro2)}
 @media(max-width:1180px){.inverso{grid-template-columns:1fr 1fr}.galeria{grid-template-columns:1fr 1fr}.largo,.sobre{grid-template-columns:1fr 1fr;gap:40px}.painel img{width:min(314px,82%);height:auto}}
 @media(max-width:760px){
 body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-size:34px;line-height:38px}h3{font-size:26px;line-height:32px}
 .faixa{padding-block:72px}nav,.fala,.faixa{padding-inline:20px}nav div{gap:20px}
-.abertura{height:auto;padding-bottom:300px;background:linear-gradient(#0b0b0c 75%,var(--papel))}.shape-waves{top:auto;height:320px}.abertura:after{background:linear-gradient(#0b0b0c,transparent 30%);top:auto;height:320px}
+.abertura{height:auto;padding-bottom:300px;background:var(--papel)}.shape-waves{top:auto;height:320px}.abertura:after{background:linear-gradient(#0b0b0c,transparent 30%);top:auto;height:320px}
 .fala{padding-top:40px}.fala p{font-size:18px;line-height:28px;margin:20px 0 24px}
 #projetos h2{margin-bottom:32px}.largo,.dupla,.sobre{grid-template-columns:minmax(0,1fr);gap:28px}.inverso>video,.inverso>.painel{order:0}.dupla{gap:56px}.largo{margin-bottom:56px}
 .inverso>.painel{aspect-ratio:1;padding-top:32px}.painel img{width:244px}
@@ -107,7 +115,7 @@ body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-
 <article class="largo"><video controls playsinline preload="none" width="1920" height="1080" poster="img/numa-capa.webp" src="video/numa.mp4" aria-label="Vídeo de 20 segundos do Numa sobre metas de calorias e registro de água"></video><div class="texto"><div class="cota"><i></i><span>metas de calorias e água</span><i></i></div><h3>Numa</h3><p>Diário alimentar para celular. Registre uma refeição por foto, por ditado ou pela busca de alimentos. Para cada item, o Numa mostra de onde vieram os valores nutricionais.</p><p class="tecnico">O diário funciona sem internet e permite salvar refeições frequentes, acompanhar o consumo de água e exportar o histórico.</p><p>React, TypeScript e Supabase</p></div></article></section>
 <section class="faixa cinza" id="sites"><h2>Conceitos de site para negócios locais</h2><p>São 18 estudos por iniciativa própria, feitos em Next.js e TypeScript, sem vínculo com as empresas. Cada um tem cores, tipografia e tom de voz próprios.</p>
 <div class="filtro" role="group" aria-label="Filtrar por ramo"><button type="button" data-f="" aria-pressed="true">Todos</button><button type="button" data-f="pet" aria-pressed="false">Pets</button><button type="button" data-f="beleza" aria-pressed="false">Barbearia e beleza</button><button type="button" data-f="flores" aria-pressed="false">Flores</button></div>
-<ul class="galeria">
+<ul class="galeria" id="galeria">
 <li data-ramo="beleza"><a href="https://porcherm.github.io/champions-barbearia/"><img src="img/champions-barbearia.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Champions"><strong>Champions</strong></a><span>Barbearia</span></li>
 <li data-ramo="pet"><a href="https://porcherm.github.io/drops-pet-love/"><img src="img/drops-pet-love.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Drops Pet Love"><strong>Drops Pet Love</strong></a><span>Pet shop e veterinária</span></li>
 <li data-ramo="flores"><a href="https://porcherm.github.io/Fiore-Bella/"><img src="img/fiore-bella.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Fiore Bella"><strong>Fiore Bella</strong></a><span>Floricultura</span></li>
@@ -126,6 +134,7 @@ body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-
 <li data-ramo="pet"><a href="https://porcherm.github.io/luxos-de-bicho/"><img src="img/luxos-de-bicho.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Luxos de Bicho"><strong>Luxos de Bicho</strong></a><span>Veterinária e pet shop</span></li>
 <li data-ramo="pet"><a href="https://porcherm.github.io/mimoso-pet-shop/"><img src="img/mimoso-pet-shop.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Mimoso"><strong>Mimoso</strong></a><span>Pet shop de bairro</span></li>
 <li data-ramo="pet"><a href="https://porcherm.github.io/amigo-cao/"><img src="img/amigo-cao.webp" width="840" height="564" loading="lazy" alt="Página inicial do conceito Amigo Cão"><strong>Amigo Cão</strong></a><span>Banho, tosa e tele-busca</span></li>
+<li hidden><button type="button" class="expandir" aria-controls="galeria" aria-expanded="false"></button></li>
 </ul></section>
 <section class="faixa sobre" id="sobre"><div><h2>Sobre mim</h2><p>Estudo Ciência da Computação na UniRitter e faço estágio como desenvolvedor full stack, no Rio Grande do Sul. Nas horas livres, crio projetos próprios por curiosidade.</p></div><div>
 <div class="tec"><span>Interface</span><span>React, TypeScript, JavaScript, HTML e CSS</span></div><div class="tec"><span>Servidor e dados</span><span>C#, Java, SQL Server e Kafka</span></div><div class="tec"><span>Ambiente</span><span>Docker</span></div></div></section></main>
@@ -145,10 +154,30 @@ body{font-size:17px;line-height:26px}h1{font-size:48px;line-height:48px}h2{font-
     acoes.append(a);
   }
   const botoes = document.querySelectorAll('.filtro button');
+  const sites = [...document.querySelectorAll('.galeria [data-ramo]')];
+  const expandir = document.querySelector('.expandir');
+  const limite = 5;
+  let resultados = sites;
+  function mostrarSites(aberto) {
+    resultados.forEach((item, i) => item.hidden = !aberto && i >= limite);
+    expandir.parentElement.hidden = resultados.length <= limite;
+    expandir.setAttribute('aria-expanded', aberto);
+    expandir.textContent = aberto ? 'Mostrar menos' : 'Ver mais ' + (resultados.length - limite) + ' sites';
+  }
+  expandir.addEventListener('click', () => {
+    const abrir = expandir.getAttribute('aria-expanded') === 'false';
+    mostrarSites(abrir);
+    const destino = abrir ? resultados[limite].querySelector('a') : expandir;
+    destino.focus({preventScroll:true});
+    destino.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
   for (const b of botoes) b.addEventListener('click', () => {
     for (const x of botoes) x.setAttribute('aria-pressed', x === b);
-    for (const li of document.querySelectorAll('.galeria li')) li.hidden = b.dataset.f !== '' && li.dataset.ramo !== b.dataset.f;
+    resultados = sites.filter(item => !b.dataset.f || item.dataset.ramo === b.dataset.f);
+    for (const item of sites) item.hidden = true;
+    mostrarSites(false);
   });
+  mostrarSites(false);
 }
 </script>
 </body></html>
