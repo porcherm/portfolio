@@ -49,10 +49,10 @@
 
 ## Conceitos de site
 
-São 18 estudos por iniciativa própria, feitos em Next.js e TypeScript, sem vínculo com as empresas.
+São 19 estudos por iniciativa própria, sem vínculo com as empresas. 18 foram feitos em Next.js e TypeScript; o Urban Loft Salon, em HTML, CSS, JavaScript e React.
 
 <details>
-<summary><b>Ver os 18 conceitos</b></summary>
+<summary><b>Ver os 19 conceitos</b></summary>
 <br>
 <table>
 <tr>
@@ -84,6 +84,11 @@ São 18 estudos por iniciativa própria, feitos em Next.js e TypeScript, sem ví
 <td width="33%" align="center"><a href="https://porcherm.github.io/luxos-de-bicho/"><img src="img/luxos-de-bicho.webp" alt="Luxos de Bicho"></a><br><b>Luxos de Bicho</b><br><sub>Veterinária e pet shop</sub></td>
 <td width="33%" align="center"><a href="https://porcherm.github.io/mimoso-pet-shop/"><img src="img/mimoso-pet-shop.webp" alt="Mimoso"></a><br><b>Mimoso</b><br><sub>Pet shop de bairro</sub></td>
 <td width="33%" align="center"><a href="https://porcherm.github.io/amigo-cao/"><img src="img/amigo-cao.webp" alt="Amigo Cão"></a><br><b>Amigo Cão</b><br><sub>Banho, tosa e tele-busca</sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://porcherm.github.io/Urban-Loft-Salon/"><img src="img/urban-loft-salon.webp" alt="Urban Loft Salon"></a><br><b>Urban Loft Salon</b><br><sub>Salão de beleza</sub></td>
+<td width="33%"></td>
+<td width="33%"></td>
 </tr>
 </table>
 </details>
